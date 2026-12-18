@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chifa Kam Men · Comida cantonesa en Miraflores desde 1983</title>
+<meta name="description" content="Chifa Kam Men: cocina cantonesa en Miraflores, Lima. Mira la carta, arma tu pedido y envíalo por WhatsApp.">
+<meta name="theme-color" content="#7d1616">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Chifa Kam Men","servesCuisine":["Chifa","Cantonesa"],
+"address":{"@type":"PostalAddress","streetAddress":"Av. República de Panamá 6271","addressLocality":"Miraflores","addressRegion":"Lima","addressCountry":"PE"},
+"telephone":"+51 974 635 013","foundingDate":"1983"}
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#inicio" aria-label="Chifa Kam Men, inicio"><span class="seal" aria-hidden="true">金門</span><span>Kam Men</span></a>
+  <nav aria-label="Principal">
+    <a href="#carta">Carta</a><a href="#nosotros">Nosotros</a><a href="#visitanos">Visítanos</a>
+  </nav>
+  <button class="cart-btn" id="open-cart" aria-label="Ver mi pedido">Mi pedido <span id="cart-count">0</span></button>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Cocina cantonesa · Miraflores · Desde 1983</p>
+      <h1>El sabor del chifa de siempre.</h1>
+      <p class="lead">Wok al fuego, recetas cantonesas y más de cuarenta años sirviendo a Lima.</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="#carta">Ver la carta</a>
+        <a class="btn btn-ghost" id="wa-hero" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        <a class="btn btn-ghost" id="maps-hero" href="#" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+    </div>
+    <div class="lantern" aria-hidden="true"></div>
+  </section>
+
+  <section id="carta" class="wrap">
+    <h2>Nuestra carta</h2>
+    <p class="note">Carta de ejemplo: los platos y precios se actualizarán con los reales del restaurante.</p>
+    <div class="tools">
+      <input id="search" type="search" placeholder="Buscar plato…" aria-label="Buscar plato">
+      <div class="tabs" id="tabs" role="tablist" aria-label="Categorías"></div>
+    </div>
+    <div id="menu"></div>
+  </section>
+
+  <section id="nosotros" class="about">
+    <div class="wrap about-grid">
+      <div>
+        <h2>Una casa cantonesa en Miraflores</h2>
+        <p>Desde 1983, Kam Men prepara comida cantonesa al estilo chifa: sopas reconfortantes, arroces al wok, tallarines y platos para compartir en familia.</p>
+        <p>Este texto es provisional; lo reemplazaremos con la historia real del restaurante.</p>
+      </div>
+      <ul class="facts">
+        <li><strong>1983</strong><span>año de apertura</span></li>
+        <li><strong>4.1★</strong><span>en Tripadvisor</span></li>
+        <li><strong>Wok</strong><span>cocina al fuego vivo</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="visitanos" class="wrap visit">
+    <div>
+      <h2>Visítanos</h2>
+      <p id="addr"></p>
+      <table id="hours" aria-label="Horarios"></table>
+      <p><a id="tel" href="#"></a></p>
+      <p class="links"><a id="fb" href="#" target="_blank" rel="noopener">Facebook</a> · <a id="ta" href="#" target="_blank" rel="noopener">Tripadvisor</a></p>
+    </div>
+    <iframe id="map" title="Mapa de Chifa Kam Men" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </section>
+</main>
+
+<footer><p>© <span id="year"></span> Chifa Kam Men · Miraflores, Lima</p></footer>
+
+<aside class="cart" id="cart" aria-hidden="true" aria-label="Mi pedido">
+  <div class="cart-head"><h2>Mi pedido</h2><button id="close-cart" aria-label="Cerrar">×</button></div>
+  <ul id="cart-items"></ul>
+  <p class="empty" id="cart-empty">Aún no agregaste platos.</p>
+  <div class="cart-foot">
+    <label>Nombre <input id="c-name" autocomplete="name"></label>
+    <label>Comentarios <textarea id="c-note" rows="2" placeholder="Sin ají, para llevar, etc."></textarea></label>
+    <div class="total"><span>Total</span><strong id="cart-total">S/ 0.00</strong></div>
+    <a class="btn btn-red" id="send" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido por WhatsApp</a>
+  </div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+
+<script src="js/config.js"></script>
+<script src="js/menu-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

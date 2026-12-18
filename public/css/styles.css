@@ -1,4 +1,4 @@
-:root{--red:#7d1616;--red2:#a32222;--gold:#c9a24b;--ink:#1a1210;--cream:#f6eedd;--paper:#fffaf0;--line:#e4d6b8}
+:root{--red:#8b0817;--red2:#a60d1e;--gold:#c9a24b;--ink:#1a1210;--cream:#f6eedd;--paper:#fffaf0;--line:#e4d6b8}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
@@ -81,3 +81,8 @@ footer p{margin:0}
 .delivery p{max-width:44rem}
 .delivery .btn{width:auto}
 #phones a{margin-right:4px}
+h2,.brand{font-family:Cinzel,"Cormorant Garamond",serif}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:.08em;text-transform:uppercase}
+.brand{font-size:1.2rem;letter-spacing:.12em;text-transform:uppercase}
+.cart-head h2{font-size:1.2rem}
+#reclamos a{color:#fff;margin-left:10px}

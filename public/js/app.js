@@ -22,6 +22,7 @@
   $("#phones").innerHTML = "Teléfonos: " + C.fijos.map(function (n) { return '<a href="tel:+511' + n.replace("-", "") + '">' + n + "</a>"; }).join(" · ");
   document.querySelectorAll(".wa-delivery").forEach(function (el) { el.href = waLink("Hola Kam Men, quisiera consultar la zona de reparto. Mi dirección es: "); });
   $("#ta").href = C.tripadvisor;
+  if (C.libroReclamaciones) $("#reclamos").innerHTML = '· <a href="' + C.libroReclamaciones + '" target="_blank" rel="noopener">Libro de reclamaciones</a>';
   $("#year").textContent = new Date().getFullYear();
 
   // Carta

@@ -15,5 +15,7 @@ window.KAMMEN = {
   instagram: "https://www.instagram.com/chifakammen/",
   facebook: "https://www.facebook.com/p/CHIFA-KAM-MEN-100057376452529/",
   tripadvisor: "https://www.tripadvisor.com/Restaurant_Review-g294316-d1069305-Reviews-Chifa_Kam_Men-Lima_Lima_Region.html",
+  // URL del Libro de Reclamaciones virtual (requerido en Perú para ventas online). Vacío = no se muestra.
+  libroReclamaciones: "",
   moneda: "S/"
 };

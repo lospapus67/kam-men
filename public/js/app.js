@@ -17,7 +17,10 @@
   $("#hours").innerHTML = C.horarios.map(function (h) { return "<tr><td>" + esc(h[0]) + "</td><td>" + esc(h[1]) + "</td></tr>"; }).join("");
   $("#tel").href = "tel:" + C.telefono.replace(/\s/g, "");
   $("#tel").textContent = C.telefono;
+  $("#ig").href = C.instagram;
   $("#fb").href = C.facebook;
+  $("#phones").innerHTML = "Teléfonos: " + C.fijos.map(function (n) { return '<a href="tel:+511' + n.replace("-", "") + '">' + n + "</a>"; }).join(" · ");
+  document.querySelectorAll(".wa-delivery").forEach(function (el) { el.href = waLink("Hola Kam Men, quisiera consultar la zona de reparto. Mi dirección es: "); });
   $("#ta").href = C.tripadvisor;
   $("#year").textContent = new Date().getFullYear();
 
@@ -34,8 +37,8 @@
       if (activeCat !== "todas" && cat.id !== activeCat) return;
       var items = cat.items.filter(function (i) { return !q || (i.nombre + " " + i.desc).toLowerCase().indexOf(q) > -1; });
       if (!items.length) return;
-      html += '<div class="cat"><h3>' + esc(cat.nombre) + "</h3>" + items.map(function (i) {
-        return '<div class="dish"><div><h4>' + esc(i.nombre) + "</h4><p>" + esc(i.desc) + '</p></div><div><span class="price">' + money(i.precio) +
+      html += '<div class="cat"><h3>' + esc(cat.nombre) + (cat.ejemplo ? ' <small class="tag">ejemplo</small>' : "") + "</h3>" + items.map(function (i) {
+        return '<div class="dish"><div><h4>' + esc(i.nombre) + (i.personas ? " · para " + i.personas + " personas" : "") + "</h4><p>" + esc(i.desc) + '</p></div><div><span class="price">' + money(i.precio) +
           '</span><button class="add" data-id="' + i.id + '" aria-label="Agregar ' + esc(i.nombre) + '">+</button></div></div>';
       }).join("") + "</div>";
     });

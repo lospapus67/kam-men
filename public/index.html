@@ -13,14 +13,14 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Chifa Kam Men","servesCuisine":["Chifa","Cantonesa"],
 "address":{"@type":"PostalAddress","streetAddress":"Av. República de Panamá 6271","addressLocality":"Miraflores","addressRegion":"Lima","addressCountry":"PE"},
-"telephone":"+51 974 635 013","foundingDate":"1983"}
+"telephone":"+51 974 635 013","sameAs":["https://www.instagram.com/chifakammen/"],"foundingDate":"1983"}
 </script>
 </head>
 <body>
 <header class="top">
   <a class="brand" href="#inicio" aria-label="Chifa Kam Men, inicio"><span class="seal" aria-hidden="true">金門</span><span>Kam Men</span></a>
   <nav aria-label="Principal">
-    <a href="#carta">Carta</a><a href="#nosotros">Nosotros</a><a href="#visitanos">Visítanos</a>
+    <a href="#carta">Carta</a><a href="#delivery">Delivery</a><a href="#nosotros">Nosotros</a><a href="#visitanos">Visítanos</a>
   </nav>
   <button class="cart-btn" id="open-cart" aria-label="Ver mi pedido">Mi pedido <span id="cart-count">0</span></button>
 </header>
@@ -42,12 +42,21 @@
 
   <section id="carta" class="wrap">
     <h2>Nuestra carta</h2>
-    <p class="note">Carta de ejemplo: los platos y precios se actualizarán con los reales del restaurante.</p>
+    <p class="note">Los paquetes familiares son los reales del restaurante. Los demás platos son de ejemplo hasta recibir la carta completa.</p>
     <div class="tools">
       <input id="search" type="search" placeholder="Buscar plato…" aria-label="Buscar plato">
       <div class="tabs" id="tabs" role="tablist" aria-label="Categorías"></div>
     </div>
     <div id="menu"></div>
+  </section>
+
+  <section id="delivery" class="delivery">
+    <div class="wrap">
+      <h2>Delivery y recojo</h2>
+      <p>Trabajamos el delivery en su mayoría en bicicleta, por eso no llegamos a todas las zonas. <strong>Consulta tu zona de reparto</strong> por WhatsApp.</p>
+      <p>¿Estás lejos? Haz tu pedido para recoger, paga por transferencia y pide el delivery que prefieras indicando que es <em>"solo para recoger"</em>.</p>
+      <a class="btn btn-red wa-delivery" href="#" target="_blank" rel="noopener">Consultar zona de reparto</a>
+    </div>
   </section>
 
   <section id="nosotros" class="about">
@@ -70,8 +79,9 @@
       <h2>Visítanos</h2>
       <p id="addr"></p>
       <table id="hours" aria-label="Horarios"></table>
-      <p><a id="tel" href="#"></a></p>
-      <p class="links"><a id="fb" href="#" target="_blank" rel="noopener">Facebook</a> · <a id="ta" href="#" target="_blank" rel="noopener">Tripadvisor</a></p>
+      <p>WhatsApp: <a id="tel" href="#"></a></p>
+      <p id="phones"></p>
+      <p class="links"><a id="ig" href="#" target="_blank" rel="noopener">Instagram</a> · <a id="fb" href="#" target="_blank" rel="noopener">Facebook</a> · <a id="ta" href="#" target="_blank" rel="noopener">Tripadvisor</a></p>
     </div>
     <iframe id="map" title="Mapa de Chifa Kam Men" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
   </section>

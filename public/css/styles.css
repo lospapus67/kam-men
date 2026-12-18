@@ -75,3 +75,9 @@ footer p{margin:0}
 .scrim{position:fixed;inset:0;background:#0007;z-index:30}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.tag{font-family:Inter,sans-serif;font-size:.7rem;background:var(--line);color:#7a6a4a;border-radius:99px;padding:2px 8px;vertical-align:middle;letter-spacing:.04em;text-transform:uppercase}
+.delivery{background:#f1d9d4}
+.delivery .wrap{padding:48px 20px}
+.delivery p{max-width:44rem}
+.delivery .btn{width:auto}
+#phones a{margin-right:4px}

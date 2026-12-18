@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chifa Kam Men · Comida cantonesa en Miraflores desde 1983</title>
-<meta name="description" content="Chifa Kam Men: cocina cantonesa en Miraflores, Lima. Mira la carta, arma tu pedido y envíalo por WhatsApp.">
-<meta name="theme-color" content="#7d1616">
+<title>Chifa Kam Men | Comida cantonesa en Miraflores desde 1983</title>
+<meta name="description" content="Paquetes familiares de Chifa Kam Men para 3, 4 y 5 personas. Arma tu pedido y envíalo por WhatsApp. Av. República de Panamá 6271, Miraflores.">
+<meta name="theme-color" content="#a3141c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Chifa Kam Men","servesCuisine":["Chifa","Cantonesa"],
@@ -17,87 +17,140 @@
 </script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="greca" viewBox="0 0 40 40"><path d="M3 38V3h35M9 38V9h29M9 33h18V15H15v12h6v-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></symbol>
+    <pattern id="celosia" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M0 24h12V12h24v24H24v-6h6v-12H18v18h12M24 0v6M24 42v6M0 24h0M48 24h-6" fill="none" stroke="currentColor" stroke-width="2"/></pattern>
+  </defs>
+</svg>
+
+<a class="skip" href="#paquetes">Ir a los paquetes</a>
+
 <header class="top">
-  <a class="brand" href="#inicio" aria-label="Chifa Kam Men, inicio"><span class="seal" aria-hidden="true">金門</span><span>Kam Men</span></a>
+  <a class="mark" href="#inicio" aria-label="Chifa Kam Men, inicio">Kam Men</a>
   <nav aria-label="Principal">
-    <a href="#carta">Carta</a><a href="#delivery">Delivery</a><a href="#nosotros">Historia</a><a href="#visitanos">Ubícanos</a>
+    <a href="#paquetes">Paquetes</a>
+    <a href="#delivery">Delivery</a>
+    <a href="#historia">Historia</a>
+    <a href="#ubicanos">Ubícanos</a>
   </nav>
-  <button class="cart-btn" id="open-cart" aria-label="Ver mi pedido">Mi pedido <span id="cart-count">0</span></button>
+  <a class="top-wa" id="wa-top" href="#" target="_blank" rel="noopener">WhatsApp</a>
 </header>
 
 <main id="inicio">
   <section class="hero">
-    <div class="hero-inner">
-      <p class="eyebrow">Cocina cantonesa · Miraflores · Desde 1983</p>
-      <h1>El sabor del chifa de siempre.</h1>
-      <p class="lead">Wok al fuego, recetas cantonesas y más de cuarenta años sirviendo a Lima.</p>
-      <div class="cta">
-        <a class="btn btn-gold" href="#carta">Ver la carta</a>
-        <a class="btn btn-ghost" id="wa-hero" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
-        <a class="btn btn-ghost" id="maps-hero" href="#" target="_blank" rel="noopener">Cómo llegar</a>
+    <svg class="hero-pattern" aria-hidden="true"><rect width="100%" height="100%" fill="url(#celosia)"/></svg>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1>Chifa cantonés en Miraflores desde 1983.</h1>
+        <p>Paquetes para compartir en familia, cocinados al wok en la Av. República de Panamá. Arma tu pedido aquí y te lo confirmamos por WhatsApp.</p>
+        <p class="hero-hours" id="hero-hours"></p>
+      </div>
+
+      <div class="frame frame-hero">
+        <svg class="c c1"><use href="#greca"/></svg><svg class="c c2"><use href="#greca"/></svg>
+        <svg class="c c3"><use href="#greca"/></svg><svg class="c c4"><use href="#greca"/></svg>
+        <h2 class="ask">¿Cuántos son en la mesa?</h2>
+        <div class="seats" role="group" aria-label="Elige cuántas personas">
+          <button class="seat" data-people="3"><span>3</span>personas</button>
+          <button class="seat" data-people="4"><span>4</span>personas</button>
+          <button class="seat" data-people="5"><span>5</span>personas</button>
+        </div>
+        <p class="ask-note">Te mostramos los paquetes pensados para tu mesa.</p>
       </div>
     </div>
-    <div class="lantern" aria-hidden="true"></div>
   </section>
 
-  <section id="carta" class="wrap">
-    <h2>Nuestra comida</h2>
-    <p class="note">Los paquetes familiares son los reales del restaurante. Los demás platos son de ejemplo hasta recibir la carta completa.</p>
-    <div class="tools">
-      <input id="search" type="search" placeholder="Buscar plato…" aria-label="Buscar plato">
-      <div class="tabs" id="tabs" role="tablist" aria-label="Categorías"></div>
+  <section id="paquetes" class="packs">
+    <div class="wrap">
+      <div class="packs-head">
+        <h2>Paquetes familiares</h2>
+        <div class="filter" role="tablist" aria-label="Filtrar por personas">
+          <button role="tab" data-filter="all" aria-selected="true">Todos</button>
+          <button role="tab" data-filter="3" aria-selected="false">Para 3</button>
+          <button role="tab" data-filter="4" aria-selected="false">Para 4</button>
+          <button role="tab" data-filter="5" aria-selected="false">Para 5</button>
+        </div>
+      </div>
+      <div class="pack-grid" id="pack-grid"></div>
+
+      <div class="alacarta">
+        <p><strong>¿Buscas un plato a la carta?</strong> Escríbenos y te contamos qué hay hoy.</p>
+        <a class="btn btn-line" id="wa-carta" href="#" target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+      </div>
     </div>
-    <div id="menu"></div>
   </section>
 
   <section id="delivery" class="delivery">
-    <div class="wrap">
-      <h2>Delivery y recojo</h2>
-      <p>Trabajamos el delivery en su mayoría en bicicleta, por eso no llegamos a todas las zonas. <strong>Consulta tu zona de reparto</strong> por WhatsApp.</p>
-      <p>¿Estás lejos? Haz tu pedido para recoger, paga por transferencia y pide el delivery que prefieras indicando que es <em>"solo para recoger"</em>.</p>
-      <a class="btn btn-red wa-delivery" href="#" target="_blank" rel="noopener">Consultar zona de reparto</a>
-    </div>
-  </section>
-
-  <section id="nosotros" class="about">
-    <div class="wrap about-grid">
+    <div class="wrap delivery-grid">
       <div>
-        <h2>Nuestra historia</h2>
-        <p>Desde 1983, Kam Men prepara comida cantonesa al estilo chifa: sopas reconfortantes, arroces al wok, tallarines y platos para compartir en familia.</p>
-        <p>Este texto es provisional; lo reemplazaremos con la historia real del restaurante.</p>
+        <h2>Delivery en bicicleta</h2>
+        <p>Repartimos casi todo en bicicleta, así que no llegamos a todo Lima. Antes de pedir, pregúntanos si llegamos a tu zona.</p>
+        <a class="btn btn-jade" id="wa-zona" href="#" target="_blank" rel="noopener">Consultar mi zona</a>
       </div>
-      <ul class="facts">
-        <li><strong>1983</strong><span>año de apertura</span></li>
-        <li><strong>4.1★</strong><span>en Tripadvisor</span></li>
-        <li><strong>Wok</strong><span>cocina al fuego vivo</span></li>
-      </ul>
+      <div>
+        <h3>¿Estás lejos? Pide para recoger</h3>
+        <ol class="steps">
+          <li>Haz tu pedido por WhatsApp y elige “para recoger”.</li>
+          <li>Paga por transferencia.</li>
+          <li>Pide el delivery que prefieras con la opción “solo para recoger”.</li>
+        </ol>
+      </div>
     </div>
   </section>
 
-  <section id="visitanos" class="wrap visit">
-    <div>
-      <h2>Ubícanos</h2>
-      <p id="addr"></p>
-      <table id="hours" aria-label="Horarios"></table>
-      <p>WhatsApp: <a id="tel" href="#"></a></p>
-      <p id="phones"></p>
-      <p class="links"><a id="ig" href="#" target="_blank" rel="noopener">Instagram</a> · <a id="fb" href="#" target="_blank" rel="noopener">Facebook</a> · <a id="ta" href="#" target="_blank" rel="noopener">Tripadvisor</a></p>
+  <section id="historia" class="story">
+    <div class="wrap story-grid">
+      <p class="year" aria-hidden="true">1983</p>
+      <div>
+        <h2>Una casa cantonesa en Miraflores</h2>
+        <p>Kam Men abrió en 1983 en la Av. República de Panamá. Desde entonces cocina chifa al estilo cantonés: wantán frito, chaufas al wok, pato pekinés y platos hechos para compartir en la mesa.</p>
+        <p class="pending">Texto provisional: lo reemplazaremos con la historia que nos cuente la familia.</p>
+      </div>
     </div>
-    <iframe id="map" title="Mapa de Chifa Kam Men" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </section>
+
+  <section id="ubicanos" class="visit">
+    <div class="wrap visit-grid">
+      <div>
+        <h2>Ubícanos</h2>
+        <p class="addr" id="addr"></p>
+        <a class="btn btn-line" id="maps" href="#" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        <h3>Horario</h3>
+        <table class="hours" id="hours"></table>
+        <h3>Teléfonos</h3>
+        <p>WhatsApp <a id="tel" href="#"></a></p>
+        <p id="phones"></p>
+        <p class="social"><a id="ig" href="#" target="_blank" rel="noopener">Instagram</a> <a id="fb" href="#" target="_blank" rel="noopener">Facebook</a> <a id="ta" href="#" target="_blank" rel="noopener">Tripadvisor</a></p>
+      </div>
+      <iframe id="map" title="Mapa de Chifa Kam Men" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
   </section>
 </main>
 
-<footer><p>© <span id="year"></span> Chifa Kam Men · Miraflores, Lima <span id="reclamos"></span></p></footer>
+<footer class="foot">
+  <p>Chifa Kam Men, Av. República de Panamá 6271, Miraflores. <span id="reclamos"></span></p>
+</footer>
 
-<aside class="cart" id="cart" aria-hidden="true" aria-label="Mi pedido">
-  <div class="cart-head"><h2>Mi pedido</h2><button id="close-cart" aria-label="Cerrar">×</button></div>
+<div class="orderbar" id="orderbar" hidden>
+  <button id="open-cart"><span id="bar-count">0</span> en tu pedido <strong id="bar-total">S/ 0</strong></button>
+</div>
+
+<aside class="cart" id="cart" aria-hidden="true" aria-labelledby="cart-title" role="dialog">
+  <div class="cart-head"><h2 id="cart-title">Tu pedido</h2><button id="close-cart" aria-label="Cerrar pedido">×</button></div>
   <ul id="cart-items"></ul>
-  <p class="empty" id="cart-empty">Aún no agregaste platos.</p>
+  <p class="empty" id="cart-empty">Todavía no agregaste paquetes.</p>
   <div class="cart-foot">
-    <label>Nombre <input id="c-name" autocomplete="name"></label>
-    <label>Comentarios <textarea id="c-note" rows="2" placeholder="Sin ají, para llevar, etc."></textarea></label>
+    <fieldset class="mode">
+      <legend>¿Cómo lo quieres?</legend>
+      <label><input type="radio" name="mode" value="Delivery" checked> Delivery</label>
+      <label><input type="radio" name="mode" value="Para recoger"> Para recoger</label>
+    </fieldset>
+    <label>Tu nombre <input id="c-name" autocomplete="name"></label>
+    <label>Dirección o comentarios <textarea id="c-note" rows="2" placeholder="Calle, número, referencia o indicaciones"></textarea></label>
     <div class="total"><span>Total</span><strong id="cart-total">S/ 0.00</strong></div>
-    <a class="btn btn-red" id="send" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido por WhatsApp</a>
+    <a class="btn btn-jade btn-block" id="send" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido por WhatsApp</a>
+    <p class="fine">Te confirmamos disponibilidad y costo de envío por WhatsApp.</p>
   </div>
 </aside>
 <div class="scrim" id="scrim" hidden></div>

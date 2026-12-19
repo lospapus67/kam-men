@@ -26,27 +26,88 @@
   $("#ig").href = C.instagram; $("#fb").href = C.facebook; $("#ta").href = C.tripadvisor;
   if (C.libroReclamaciones) $("#reclamos").innerHTML = '<a href="' + C.libroReclamaciones + '" target="_blank" rel="noopener">Libro de reclamaciones</a>';
 
-  // Packages
-  var corners = '<svg class="c c1"><use href="#greca"/></svg><svg class="c c2"><use href="#greca"/></svg><svg class="c c3"><use href="#greca"/></svg><svg class="c c4"><use href="#greca"/></svg>';
-  function card(p) {
-    var per = Math.round(p.precio / p.personas);
-    return '<article class="frame pack">' + corners +
-      "<h4>" + esc(p.nombre.replace(/"/g, "")) + "</h4>" +
-      "<ul>" + p.desc.split(" · ").map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + "</ul>" +
-      '<div class="pack-buy"><p class="price">' + money(p.precio) + '<span class="pp">Unos ' + C.moneda + " " + per + " por persona</span></p>" +
-      '<button class="add" data-id="' + p.id + '">Agregar</button></div></article>';
+  // Seasonal notice and recognitions
+  if (C.aviso && new Date() <= new Date(C.aviso.hasta + "T23:59:59-05:00")) {
+    $("#aviso-txt").textContent = C.aviso.texto;
+    $("#aviso-btn").textContent = C.aviso.boton;
+    $("#aviso-btn").href = wa(C.aviso.mensaje);
+    $("#aviso").hidden = false;
   }
-  var sizes = packs.map(function (p) { return p.personas; }).filter(function (n, i, s) { return s.indexOf(n) === i; }).sort();
-  $("#pack-grid").innerHTML = sizes.map(function (n) {
-    var list = packs.filter(function (p) { return p.personas === n; });
-    var min = Math.min.apply(null, list.map(function (p) { return p.precio; }));
-    return '<section class="group" data-people="' + n + '" aria-labelledby="g' + n + '"><header class="group-title"><h3 id="g' + n + '">Para ' + n + ' personas</h3><p>' + list.length + (list.length === 1 ? " paquete" : " paquetes") + ", desde " + money(min) + '</p></header><div class="group-packs">' + list.map(card).join("") + "</div></section>";
+  $("#premios").innerHTML = (C.reconocimientos || []).map(function (r) {
+    return '<li><a href="' + r.url + '" target="_blank" rel="noopener"><strong>' + esc(r.titulo) + "</strong><span>" + esc(r.texto) + "</span></a></li>";
   }).join("");
 
-  function filter(n) {
-    $$(".filter button").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.filter === n)); });
-    $$(".group").forEach(function (el) { el.hidden = n !== "all" && el.dataset.people !== n; });
+  // Packages on the lazy susan
+  var name = function (p) { return p.nombre.replace(/"/g, ""); };
+  var sizes = packs.map(function (p) { return p.personas; }).filter(function (n, i, s) { return s.indexOf(n) === i; }).sort();
+  var current = null, step = 0, dishes = [];
+
+  function showSize(n, pid) {
+    n = Number(n);
+    $$(".filter button").forEach(function (b) { b.setAttribute("aria-pressed", String(Number(b.dataset.filter) === n)); });
+    var list = packs.filter(function (p) { return p.personas === n; });
+    $("#chips").innerHTML = list.map(function (p) {
+      return '<button class="chip" data-pack="' + p.id + '" aria-pressed="false">' + esc(name(p)) + "<span>" + money(p.precio) + "</span></button>";
+    }).join("");
+    showPack(pid || list[0].id);
   }
+  function showPack(id) {
+    current = find(id); if (!current) return;
+    $$(".chip").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.pack === id)); });
+    dishes = current.desc.split(" · ");
+    var n = dishes.length;
+    $("#disco").dataset.n = n;
+    $("#disco").innerHTML = dishes.map(function (d, i) {
+      return '<div class="plato" data-i="' + i + '" style="--a:' + (i * 360 / n) + '"><span>' + esc(d) + "</span></div>";
+    }).join("");
+    $("#eje").innerHTML = "<span>" + esc(name(current)) + "</span>";
+    $("#det-people").textContent = "Para " + current.personas + " personas";
+    $("#det-name").textContent = name(current);
+    $("#det-dishes").innerHTML = dishes.map(function (d, i) { return '<li><button data-dish="' + i + '">' + esc(d) + "</button></li>"; }).join("");
+    $("#det-price").textContent = money(current.precio);
+    $("#det-pp").textContent = "Unos " + C.moneda + " " + Math.round(current.precio / current.personas) + " por persona";
+    $("#det-add").dataset.id = current.id;
+    step = 0; turn(true);
+    render();
+  }
+  // Rotation R puts dish "step" at the front (bottom, facing the diner).
+  function turn(instant, extra) {
+    var n = dishes.length, R = 180 - step * 360 / n + (extra || 0);
+    var disco = $("#disco");
+    disco.classList.toggle("instant", !!instant);
+    disco.style.setProperty("--R", R);
+    var front = ((step % n) + n) % n;
+    $$(".plato").forEach(function (el) { el.classList.toggle("front", Number(el.dataset.i) === front); });
+    $$("#det-dishes button").forEach(function (b) {
+      if (Number(b.dataset.dish) === front) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+    });
+  }
+  function goTo(i) {
+    var n = dishes.length, now = ((step % n) + n) % n, d = i - now;
+    if (d > n / 2) d -= n; if (d < -n / 2) d += n;
+    step += d; turn();
+  }
+
+  // Horizontal swipe or drag on the table turns it; vertical scrolling stays with the page.
+  (function () {
+    var mesa = $("#mesa"), x0 = null, moved = 0;
+    mesa.addEventListener("pointerdown", function (e) { x0 = e.clientX; moved = 0; });
+    mesa.addEventListener("pointermove", function (e) {
+      if (x0 === null) return;
+      moved = e.clientX - x0;
+      if (Math.abs(moved) > 6) turn(true, moved * 0.6);
+    });
+    function end(e) {
+      if (x0 === null) return;
+      var n = dishes.length, deg = moved * 0.6, k = Math.round(deg / (360 / n));
+      x0 = null;
+      if (Math.abs(moved) > 6) { step -= k; turn(); return; }
+      var pl = e.target.closest && e.target.closest(".plato");
+      if (pl) goTo(Number(pl.dataset.i));
+    }
+    mesa.addEventListener("pointerup", end);
+    mesa.addEventListener("pointercancel", function () { x0 = null; turn(); });
+  })();
 
   // Cart
   function find(id) { return packs.filter(function (p) { return p.id === id; })[0]; }
@@ -62,7 +123,7 @@
     $("#bar-count").textContent = count;
     $("#bar-total").textContent = money(total);
     $("#orderbar").hidden = count === 0;
-    $$(".add").forEach(function (b) { var n = cart[b.dataset.id] ? cart[b.dataset.id].qty : 0; b.classList.toggle("in", n > 0); b.textContent = n ? "Agregado (" + n + ")" : "Agregar"; });
+    $$(".add").forEach(function (b) { var n = cart[b.dataset.id] ? cart[b.dataset.id].qty : 0; b.classList.toggle("in", n > 0); b.textContent = n ? "Agregado (" + n + "), agregar otro" : "Agregar al pedido"; });
     var send = $("#send");
     send.setAttribute("aria-disabled", ids.length ? "false" : "true");
     send.href = ids.length ? wa(message(total)) : "#";
@@ -91,8 +152,11 @@
 
   document.addEventListener("click", function (e) {
     var t = e.target.closest("button"); if (!t) return;
-    if (t.dataset.people && t.classList.contains("seat")) { filter(t.dataset.people); $("#paquetes").scrollIntoView(); }
-    else if (t.dataset.filter) filter(t.dataset.filter);
+    if (t.dataset.people && t.classList.contains("seat")) { showSize(t.dataset.people); $("#paquetes").scrollIntoView(); }
+    else if (t.dataset.filter) showSize(t.dataset.filter);
+    else if (t.dataset.pack) showPack(t.dataset.pack);
+    else if (t.dataset.dish) goTo(Number(t.dataset.dish));
+    else if (t.id === "girar") { step++; turn(); }
     else if (t.classList.contains("add")) change(t.dataset.id, 1);
     else if (t.dataset.inc) change(t.dataset.inc, 1);
     else if (t.dataset.dec) change(t.dataset.dec, -1);
@@ -104,5 +168,5 @@
   ["#c-name", "#c-note"].forEach(function (s) { $(s).addEventListener("input", render); });
   $$('input[name="mode"]').forEach(function (r) { r.addEventListener("change", render); });
 
-  render();
+  showSize(sizes.indexOf(4) >= 0 ? 4 : sizes[0], "pc");
 })();

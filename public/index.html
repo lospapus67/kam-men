@@ -6,6 +6,9 @@
 <title>Chifa Kam Men | Comida cantonesa en Miraflores desde 1983</title>
 <meta name="description" content="Paquetes familiares de Chifa Kam Men para 3, 4 y 5 personas. Arma tu pedido y envíalo por WhatsApp. Av. República de Panamá 6271, Miraflores.">
 <meta name="theme-color" content="#a3141c">
+<meta property="og:title" content="Chifa Kam Men | Comida cantonesa en Miraflores desde 1983">
+<meta property="og:description" content="Paquetes familiares para 3, 4 y 5 personas. Arma tu pedido y envíalo por WhatsApp.">
+<meta property="og:type" content="restaurant">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
@@ -13,7 +16,9 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Chifa Kam Men","servesCuisine":["Chifa","Cantonesa"],
 "address":{"@type":"PostalAddress","streetAddress":"Av. República de Panamá 6271","addressLocality":"Miraflores","addressRegion":"Lima","addressCountry":"PE"},
-"telephone":"+51 974 635 013","sameAs":["https://www.instagram.com/chifakammen/"],"foundingDate":"1983"}
+"telephone":"+51 974 635 013","url":"https://chifa-kam-men.alvarocornejo2010.workers.dev/","hasMenu":"https://chifa-kam-men.alvarocornejo2010.workers.dev/#paquetes","priceRange":"S/ 150 – S/ 460","acceptsReservations":false,
+"award":["Premios Summum 2024: puesto 12 en chifa y cocina china","Premios Summum 2022: puesto 10 en chifa y cocina china"],
+"sameAs":["https://www.instagram.com/chifakammen/","https://www.facebook.com/p/CHIFA-KAM-MEN-100057376452529/","https://www.tripadvisor.com/Restaurant_Review-g294316-d1069305-Reviews-Chifa_Kam_Men-Lima_Lima_Region.html"],"foundingDate":"1983"}
 </script>
 </head>
 <body>
@@ -21,10 +26,13 @@
   <defs>
     <symbol id="greca" viewBox="0 0 40 40"><path d="M3 38V3h35M9 38V9h29M9 33h18V15H15v12h6v-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></symbol>
     <pattern id="celosia" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M0 24h12V12h24v24H24v-6h6v-12H18v18h12M24 0v6M24 42v6M0 24h0M48 24h-6" fill="none" stroke="currentColor" stroke-width="2"/></pattern>
+    <pattern id="band" width="40" height="20" patternUnits="userSpaceOnUse"><path d="M0 17h8V3h24v14h-8V9h-8v8h24" fill="none" stroke="currentColor" stroke-width="2.2"/></pattern>
   </defs>
 </svg>
 
 <a class="skip" href="#paquetes">Ir a los paquetes</a>
+
+<div class="aviso" id="aviso" hidden><p><span id="aviso-txt"></span> <a id="aviso-btn" href="#" target="_blank" rel="noopener"></a></p></div>
 
 <header class="top">
   <a class="mark" href="#inicio" aria-label="Chifa Kam Men, inicio">Kam Men</a>
@@ -59,20 +67,49 @@
         <p class="ask-note">Te mostramos los paquetes pensados para tu mesa.</p>
       </div>
     </div>
+    <svg class="band" aria-hidden="true"><rect width="100%" height="100%" fill="url(#band)"/></svg>
+  </section>
+
+  <section class="premios" aria-label="Reconocimientos">
+    <ul class="wrap premios-list" id="premios"></ul>
   </section>
 
   <section id="paquetes" class="packs">
     <div class="wrap">
       <div class="packs-head">
         <h2>Paquetes familiares</h2>
-        <div class="filter" role="tablist" aria-label="Filtrar por personas">
-          <button role="tab" data-filter="all" aria-selected="true">Todos</button>
-          <button role="tab" data-filter="3" aria-selected="false">Para 3</button>
-          <button role="tab" data-filter="4" aria-selected="false">Para 4</button>
-          <button role="tab" data-filter="5" aria-selected="false">Para 5</button>
-        </div>
+        <p>Elige un paquete y gira la mesa para ver qué llega a tu casa.</p>
       </div>
-      <div class="pack-grid" id="pack-grid"></div>
+      <div class="pick-row">
+        <div class="filter" role="group" aria-label="Personas en la mesa">
+          <button data-filter="3" aria-pressed="false">Para 3</button>
+          <button data-filter="4" aria-pressed="false">Para 4</button>
+          <button data-filter="5" aria-pressed="false">Para 5</button>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Paquetes"></div>
+      </div>
+
+      <div class="mesa-grid">
+        <div class="mesa" id="mesa" aria-hidden="true">
+          <div class="mantel"></div>
+          <div class="disco" id="disco"></div>
+          <div class="eje" id="eje"></div>
+          <div class="puntero"></div>
+        </div>
+
+        <article class="frame detalle" id="detalle" aria-live="polite">
+          <svg class="c c1"><use href="#greca"/></svg><svg class="c c2"><use href="#greca"/></svg>
+          <svg class="c c3"><use href="#greca"/></svg><svg class="c c4"><use href="#greca"/></svg>
+          <p class="det-people" id="det-people"></p>
+          <h3 id="det-name"></h3>
+          <ol class="det-dishes" id="det-dishes"></ol>
+          <div class="pack-buy">
+            <p class="price"><span id="det-price"></span><span class="pp" id="det-pp"></span></p>
+            <button class="add" id="det-add">Agregar al pedido</button>
+          </div>
+          <button class="girar" id="girar">Girar la mesa</button>
+        </article>
+      </div>
 
       <div class="alacarta">
         <p><strong>¿Buscas un plato a la carta?</strong> Escríbenos y te contamos qué hay hoy.</p>
@@ -86,7 +123,7 @@
       <div>
         <h2>Delivery en bicicleta</h2>
         <p>Repartimos casi todo en bicicleta, así que no llegamos a todo Lima. Antes de pedir, pregúntanos si llegamos a tu zona.</p>
-        <a class="btn btn-jade" id="wa-zona" href="#" target="_blank" rel="noopener">Consultar mi zona</a>
+        <a class="btn btn-noche" id="wa-zona" href="#" target="_blank" rel="noopener">Consultar mi zona</a>
       </div>
       <div>
         <h3>¿Estás lejos? Pide para recoger</h3>
@@ -137,7 +174,7 @@
 </div>
 
 <aside class="cart" id="cart" aria-hidden="true" aria-labelledby="cart-title" role="dialog">
-  <div class="cart-head"><h2 id="cart-title">Tu pedido</h2><button id="close-cart" aria-label="Cerrar pedido">×</button></div>
+  <div class="cart-head"><h2 id="cart-title">Tu comanda</h2><button id="close-cart" aria-label="Cerrar pedido">×</button></div>
   <ul id="cart-items"></ul>
   <p class="empty" id="cart-empty">Todavía no agregaste paquetes.</p>
   <div class="cart-foot">
@@ -149,7 +186,7 @@
     <label>Tu nombre <input id="c-name" autocomplete="name"></label>
     <label>Dirección o comentarios <textarea id="c-note" rows="2" placeholder="Calle, número, referencia o indicaciones"></textarea></label>
     <div class="total"><span>Total</span><strong id="cart-total">S/ 0.00</strong></div>
-    <a class="btn btn-jade btn-block" id="send" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido por WhatsApp</a>
+    <a class="btn btn-laca btn-block" id="send" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar pedido por WhatsApp</a>
     <p class="fine">Te confirmamos disponibilidad y costo de envío por WhatsApp.</p>
   </div>
 </aside>

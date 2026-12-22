@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-PE">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chifa Kam Men | Comida cantonesa en Miraflores desde 1983</title>
 <meta name="description" content="Paquetes familiares de Chifa Kam Men para 3, 4 y 5 personas. Arma tu pedido y envíalo por WhatsApp. Av. República de Panamá 6271, Miraflores.">
-<meta name="theme-color" content="#a9161e">
+<meta name="theme-color" content="#b01420">
 <meta property="og:title" content="Chifa Kam Men | Comida cantonesa en Miraflores desde 1983">
 <meta property="og:description" content="Paquetes familiares para 3, 4 y 5 personas. Arma tu pedido y envíalo por WhatsApp.">
 <meta property="og:type" content="restaurant">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Londrina+Solid&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=4">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Chifa Kam Men","servesCuisine":["Chifa","Cantonesa"],
 "address":{"@type":"PostalAddress","streetAddress":"Av. República de Panamá 6271","addressLocality":"Miraflores","addressRegion":"Lima","addressCountry":"PE"},
@@ -22,134 +23,114 @@
 </script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="greca" viewBox="0 0 40 40"><path d="M3 38V3h35M9 38V9h29M9 33h18V15H15v12h6v-6" fill="none" stroke="currentColor" stroke-width="2.6"/></symbol>
-</svg>
-
 <a class="skip" href="#paquetes">Ir a los paquetes</a>
-
 <div class="aviso" id="aviso" hidden><p><span id="aviso-txt"></span> <a id="aviso-btn" href="#" target="_blank" rel="noopener"></a></p></div>
 
-<header class="hero mantel">
+<header class="portada">
+  <figure class="foto-mesa"><img src="img/mesa.webp" width="1024" height="591" alt="Mesa de chifa llena de platos, con varias manos sirviéndose con palitos" fetchpriority="high"></figure>
   <nav class="nav" aria-label="Principal">
+    <b>Chifa Kam Men</b>
     <a href="#paquetes">Paquetes</a>
     <a href="#delivery">Delivery</a>
     <a href="#ubicanos">Ubícanos</a>
     <a id="wa-top" href="#" target="_blank" rel="noopener">WhatsApp</a>
   </nav>
-  <div id="hero-platos" aria-hidden="true"></div>
-  <i class="palitos" aria-hidden="true"></i>
-  <div class="tarjeta">
-    <svg class="c c1"><use href="#greca"/></svg><svg class="c c2"><use href="#greca"/></svg>
-    <svg class="c c3"><use href="#greca"/></svg><svg class="c c4"><use href="#greca"/></svg>
-    <p class="marca">Chifa Kam Men</p>
-    <h1>La mesa está servida desde 1983.</h1>
-    <p class="intro">¿Cuántos se sientan hoy? Te ponemos la mesa con los paquetes de ese tamaño.</p>
-    <div class="seats" role="group" aria-label="Elige cuántas personas">
-      <button class="seat" data-people="3" aria-pressed="false"><b>3</b> personas</button>
-      <button class="seat" data-people="4" aria-pressed="false"><b>4</b> personas</button>
-      <button class="seat" data-people="5" aria-pressed="false"><b>5</b> personas</button>
+  <div class="portada-txt">
+    <h1><img src="img/rotulo-portada.svg" alt="No te quedes con las ganas"></h1>
+    <p>Comida cantonesa en Miraflores desde 1983. Arma tu pedido aquí y nos llega por WhatsApp.</p>
+    <div class="cuantos" role="group" aria-labelledby="cuantos-t">
+      <span id="cuantos-t">¿Cuántos son hoy?</span>
+      <button data-people="3" aria-pressed="false" aria-label="3 personas">3</button>
+      <button data-people="4" aria-pressed="false" aria-label="4 personas">4</button>
+      <button data-people="5" aria-pressed="false" aria-label="5 personas">5</button>
     </div>
   </div>
 </header>
 
 <main>
-  <section id="paquetes" class="packs">
-    <div class="wrap packs-grid">
-      <div class="mesa mantel" id="mesa" aria-hidden="true">
-        <div class="sitios" id="sitios"></div>
-        <div class="giratoria" id="giratoria"></div>
+  <section id="paquetes" class="carta">
+    <img class="plato p-chaufa" src="img/chaufa.webp" width="832" height="670" alt="" loading="lazy">
+    <div class="wrap carta-grid">
+      <div class="lista">
+        <h2><img src="img/rotulo-paquetes.svg" alt="Paquetes familiares"></h2>
+        <p class="intro">Diez paquetes con el precio de la carta. Todos traen un chaufa con pollo por persona. ¿Buscas otro plato? <a id="wa-carta" href="#" target="_blank" rel="noopener">Pregunta qué hay hoy</a>.</p>
+        <div id="grupos"></div>
+        <p class="nota">Las fotos son referenciales.</p>
       </div>
-      <div>
-        <div class="sizes" role="group" aria-label="Personas en la mesa">
-          <button data-people="3" aria-pressed="false">Para 3</button>
-          <button data-people="4" aria-pressed="false">Para 4</button>
-          <button data-people="5" aria-pressed="false">Para 5</button>
+
+      <aside class="comanda-col" aria-labelledby="com-t">
+        <div class="comanda" id="comanda" tabindex="-1">
+          <div class="com-cab"><h2 id="com-t">Comanda</h2><span>Chifa Kam Men</span></div>
+          <div class="com-fila"><span class="lbl">Personas</span> <b class="mano" id="c-personas"></b></div>
+          <div class="com-th" aria-hidden="true"><span>Cant.</span><span>Pedido</span><span>S/</span></div>
+          <ul id="cart-items" class="com-items"></ul>
+          <p id="cart-empty" class="mano vacio">todavía nada…</p>
+          <p class="com-total"><span class="lbl">Total S/</span><strong class="mano" id="cart-total"></strong></p>
+          <fieldset class="mode">
+            <legend class="lbl">¿Cómo lo quieres?</legend>
+            <label><input type="radio" name="mode" value="delivery" checked><i></i> Delivery</label>
+            <label><input type="radio" name="mode" value="para recoger"><i></i> Para recoger</label>
+          </fieldset>
+          <label class="campo"><span class="lbl">Nombre</span><input id="c-name" autocomplete="name"></label>
+          <label class="campo"><span class="lbl">Dirección o comentarios</span><textarea id="c-note" rows="2"></textarea></label>
+          <a class="btn" id="send" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+          <p class="fino">El restaurante te confirma disponibilidad y costo de envío.</p>
         </div>
-        <div class="tabs" id="tabs" role="group" aria-label="Paquetes"></div>
-        <div aria-live="polite">
-          <h2 id="det-name"></h2>
-          <ul class="det-dishes" id="det-dishes"></ul>
-        </div>
-        <div class="buy">
-          <p class="price"><span id="det-price"></span><small id="det-pp"></small></p>
-          <div id="det-add"></div>
-        </div>
-        <p class="nota">Toca un plato para acercarlo a tu sitio. Las ilustraciones son referenciales. ¿Buscas un plato a la carta? <a id="wa-carta" href="#" target="_blank" rel="noopener">Pregunta qué hay hoy</a>.</p>
-      </div>
+      </aside>
     </div>
   </section>
 
-  <!-- Historia: solo lo confirmado. Ampliar cuando la familia cuente la suya. -->
-  <section id="historia" class="story">
-    <div class="wrap story-grid">
-      <div>
-        <h2>Cocina cantonesa desde 1983</h2>
-        <p>Wantán frito, chaufas, tallarines, pato pekinés y platos para poner al centro y compartir, en la Av. República de Panamá.</p>
-      </div>
-      <ul class="premios" id="premios" aria-label="Reconocimientos"></ul>
+  <section class="historia" aria-labelledby="hist-t">
+    <img class="hist-foto" src="img/pato-mantel.webp" width="1024" height="683" alt="Pato asado entero en una fuente de loza azul, sobre un mantel rojo" loading="lazy">
+    <div class="hist-txt">
+      <h2 id="hist-t"><img src="img/rotulo-desde.svg" alt="Desde 1983" loading="lazy"></h2>
+      <p>Cocina cantonesa: wantán frito, chaufas, tallarines, pato pekinés y platos para poner al centro y compartir, en la Av. República de Panamá.</p>
+      <ul id="premios" aria-label="Reconocimientos"></ul>
     </div>
   </section>
 
   <section id="delivery" class="delivery">
-    <div class="wrap delivery-grid">
+    <div class="wrap del-grid">
       <div>
-        <h2>De la mesa a tu casa, en bicicleta</h2>
-        <p>Repartimos casi todo en bici, así que no llegamos a todo Lima. Pregúntanos por tu zona antes de pedir.</p>
-        <p>Si estás lejos, elige “para recoger”, paga por transferencia y manda el delivery que prefieras.</p>
-        <a class="btn btn-tinta" id="wa-zona" href="#" target="_blank" rel="noopener">Consultar mi zona</a>
+        <h2><img src="img/rotulo-delivery.svg" alt="En bicicleta, y no a todos lados" loading="lazy"></h2>
+        <p>Trabajamos en su mayoría en bicicletas y no llegamos a todos lados. Pero te damos una sugerencia:</p>
+        <ol>
+          <li>Haz tu pedido para recoger.</li>
+          <li>Págalo con una transferencia.</li>
+          <li>Pide el delivery que más te agrade, “solo para recoger”.</li>
+        </ol>
+        <a class="btn btn-tinta" id="wa-zona" href="#" target="_blank" rel="noopener">Consultar zona de reparto</a>
       </div>
-      <div id="bici" aria-hidden="true"></div>
+      <img class="del-foto" src="img/tallarin-rosa.webp" width="1024" height="1024" alt="Plato de tallarín saltado con verduras sobre una mesa rosada" loading="lazy">
     </div>
   </section>
 
-  <section id="ubicanos" class="visit mantel">
-    <div class="tetera" id="tetera" aria-hidden="true"></div>
-    <div class="taza" id="taza" aria-hidden="true"></div>
-    <div class="hoja">
+  <section id="ubicanos" class="ubica">
+    <img class="plato p-alitas" src="img/alitas.webp" width="951" height="739" alt="" loading="lazy">
+    <div class="wrap ubi-grid">
       <div>
-        <h2>Ubícanos</h2>
-        <p id="addr"></p>
-        <a class="btn btn-tinta" id="maps" href="#" target="_blank" rel="noopener">Abrir en Google Maps</a>
-      </div>
-      <div>
-        <ul class="hours" id="hours"></ul>
+        <h2><img src="img/rotulo-ubicanos.svg" alt="Ubícanos" loading="lazy"></h2>
+        <p class="dir" id="addr"></p>
+        <ul class="horas" id="hours"></ul>
         <p>WhatsApp <a id="tel" href="#"></a></p>
         <p id="phones"></p>
-        <p class="social"><a id="ig" href="#" target="_blank" rel="noopener">Instagram</a> <a id="fb" href="#" target="_blank" rel="noopener">Facebook</a> <a id="ta" href="#" target="_blank" rel="noopener">Tripadvisor</a></p>
+        <p class="redes"><a id="ig" href="#" target="_blank" rel="noopener">Instagram</a> <a id="fb" href="#" target="_blank" rel="noopener">Facebook</a> <a id="ta" href="#" target="_blank" rel="noopener">Tripadvisor</a></p>
       </div>
-      <iframe id="map" title="Mapa de Chifa Kam Men" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="mapa"><iframe id="map" title="Mapa de Chifa Kam Men" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><a id="maps" href="#" target="_blank" rel="noopener">Abrir en Google Maps</a></div>
     </div>
   </section>
 </main>
 
-<footer class="foot">
+<footer class="pie">
   <p>Chifa Kam Men, Av. República de Panamá 6271, Miraflores. <span id="reclamos"></span></p>
+  <p class="creditos">Fotos referenciales, recortadas y retocadas, con licencia <a href="https://creativecommons.org/licenses/by/2.0/deed.es" target="_blank" rel="noopener">CC BY 2.0</a>: <span id="creditos"></span>.</p>
 </footer>
 
-<div class="orderbar" id="orderbar" hidden>
-  <button id="open-cart"><span class="n" id="bar-count">0</span> Ver mi pedido <strong id="bar-total"></strong></button>
-</div>
+<a class="barra" id="barra" href="#comanda" hidden><span id="bar-count"></span><b id="bar-total"></b><u>Ver comanda</u></a>
 
-<dialog class="cart" id="cart" aria-labelledby="cart-title">
-  <div class="cart-head"><h2 id="cart-title">Tu pedido</h2><button id="close-cart" aria-label="Cerrar pedido">×</button></div>
-  <ul class="cart-items" id="cart-items"></ul>
-  <p id="cart-empty">Todavía no agregaste paquetes.</p>
-  <fieldset class="mode">
-    <legend>¿Cómo lo quieres?</legend>
-    <label><input type="radio" name="mode" value="delivery" checked> Delivery</label>
-    <label><input type="radio" name="mode" value="para recoger"> Para recoger</label>
-  </fieldset>
-  <label class="campo">Tu nombre <input id="c-name" autocomplete="name"></label>
-  <label class="campo">Dirección o comentarios <textarea id="c-note" rows="2"></textarea></label>
-  <p class="total"><span>Total</span><strong id="cart-total"></strong></p>
-  <a class="btn btn-laca btn-block" id="send" target="_blank" rel="noopener">Enviar por WhatsApp</a>
-  <p class="fine">El restaurante te confirma disponibilidad y costo de envío.</p>
-</dialog>
-
-<script src="js/config.js?v=3"></script>
-<script src="js/menu-data.js?v=3"></script>
-<script src="js/platos.js?v=3"></script>
-<script src="js/app.js?v=3"></script>
+<script src="js/config.js?v=4"></script>
+<script src="js/menu-data.js?v=4"></script>
+<script src="js/creditos.js?v=4"></script>
+<script src="js/app.js?v=4"></script>
 </body>
 </html>

@@ -6,3 +6,5 @@
   Cache-Control: public, max-age=3600
 /js/*
   Cache-Control: public, max-age=3600
+/img/*
+  Cache-Control: public, max-age=86400

@@ -3,11 +3,10 @@
 El sitio es estático y vive en `public/`. Hay dos caminos; el A es el más simple y se actualiza solo con cada push.
 
 ## A. Conectar GitHub (recomendado)
-1. dash.cloudflare.com → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-2. Elegir el repositorio `kam-men` y la rama a publicar (ej. `main`).
-3. Framework preset: **None**. Build command: *(vacío)*. Build output directory: `public`.
-4. **Save and Deploy**. Quedará en `https://<proyecto>.pages.dev`.
-5. Dominio propio: proyecto → **Custom domains** → agregar el dominio y seguir las instrucciones DNS.
+1. dash.cloudflare.com → **Workers & Pages** → abrir `chifa-kam-men`.
+2. **Settings** → **Builds** → **Connect** → GitHub → repositorio `kam-men`.
+3. Rama de producción: `claude/gallant-shannon-dkd60k`. Build command: *(vacío)*. Deploy command: `npx wrangler deploy`.
+4. Guardar. Desde ahí, cada push a esa rama publica solo en `https://chifa-kam-men.alvarocornejo2010.workers.dev`.
 
 ## B. Desde la terminal (sin Git)
 ```bash

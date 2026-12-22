@@ -1,0 +1,203 @@
+/* Chifa Kam Men, propuesta "Natural": fotos reales, papel, tinta de imprenta y una comanda escrita a lapicero. */
+:root{
+  --rojo:#b01420; --rojo-dk:#8a0d17; --papel:#f8f7f5; --rosado:#f4beb8; --tinta:#1b1614; --lapicero:#1f3a93; --gris:#5f5653; --raya:#c9c2bf;
+  --rotulo:"Londrina Solid",Impact,sans-serif; --texto:"Libre Franklin",Arial,sans-serif; --mano:"Reenie Beanie","Segoe Script",cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:hidden;font:400 1.0625rem/1.55 var(--texto);color:var(--tinta);background:var(--papel) url(../img/papel.webp);background-blend-mode:multiply}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+h1 img,h2 img{display:block;height:auto;max-width:100%}
+ul{list-style:none}
+a{color:inherit;text-underline-offset:3px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 30px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:#fff;padding:10px 14px}
+:focus-visible{outline:3px solid var(--lapicero);outline-offset:3px}
+.portada :focus-visible,.historia :focus-visible,.pie :focus-visible,.barra:focus-visible{outline-color:#fff}
+.mano{font:400 2rem/1.05 var(--mano);color:var(--lapicero);-webkit-text-stroke:.55px var(--lapicero)}
+.btn{display:inline-block;background:var(--rojo);color:#fff;font-weight:800;text-decoration:none;text-align:center;padding:14px 24px 13px;border-radius:3px 6px 2px 5px/6px 3px 5px 2px;transition:background .15s ease-out}
+.btn:hover{background:var(--rojo-dk)}.btn:active{transform:translateY(1px)}
+.btn-tinta{background:var(--tinta)}.btn-tinta:hover{background:#463a35}
+.btn:not([href]):not(button){opacity:.42}
+
+.aviso{background:var(--rosado);font-size:.95rem;padding:9px 30px}
+.aviso p{max-width:1140px;margin:0 auto}
+.aviso a{font-weight:600}
+
+/* Portada: rojo de imprenta y la foto entrando con un corte de tijera */
+.portada{position:relative;background:var(--rojo) url(../img/tinta.webp);color:#fff;min-height:min(86svh,740px);display:grid;grid-template-rows:auto 1fr;padding:0 max(30px,calc((100vw - 1140px)/2)) 56px}
+.foto-mesa{position:absolute;inset:0 0 0 max(41%,515px);overflow:hidden;clip-path:polygon(9.5% 0,100% 0,100% 95.6%,71% 97.4%,44% 96.6%,20.6% 98.8%,.4% 98%,2.1% 71%,4.3% 52%,5.2% 31%)}
+.foto-mesa img{width:100%;height:100%;object-fit:cover;object-position:28% 60%;display:block}
+.nav{position:relative;display:flex;flex-wrap:wrap;gap:4px 22px;align-items:baseline;padding:20px 0;width:min(100%,520px)}
+.nav b{font:400 1.7rem/1.1 var(--rotulo);width:100%}
+.nav a{padding:6px 0;font-weight:600;text-decoration-thickness:1px}
+.nav a:hover{text-decoration-thickness:3px}
+.portada-txt{position:relative;align-self:center;width:min(100%,520px)}
+.portada h1{margin:0 0 20px -8px;width:min(100%,470px)}
+.portada-txt>p{max-width:34ch;font-size:1.12rem}
+.cuantos{display:inline-flex;align-items:center;gap:6px;margin-top:26px;padding:12px 18px 12px 20px;color:var(--tinta);background:#fff url(../img/papel.webp);transform:rotate(-1.2deg);box-shadow:2px 5px 10px #4a040999}
+.cuantos span{font-weight:600;margin-right:8px}
+.cuantos button{position:relative;width:54px;height:54px;font:400 2.7rem/1 var(--mano);color:var(--lapicero);-webkit-text-stroke:.9px var(--lapicero)}
+.trazo{position:absolute;inset:-5px;width:calc(100% + 10px);height:calc(100% + 10px);overflow:visible;pointer-events:none;fill:none;stroke:var(--lapicero);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+[aria-pressed=true] .trazo{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .38s ease-out}
+.cuantos button:hover:not([aria-pressed=true]){background:#1f3a9314}
+
+/* Carta impresa */
+.carta,.delivery,.ubica{overflow-x:clip}
+.carta{position:relative;padding:74px 0 80px}
+.carta-grid{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:64px;align-items:start}
+.lista>h2{width:min(100%,520px);margin-left:-6px}
+.intro{max-width:52ch;margin:10px 0 0}
+.plato{position:absolute;filter:drop-shadow(3px 7px 6px #2a100a66);pointer-events:none}
+.p-chaufa{width:300px;height:auto;top:-150px;left:max(47%,calc(50% - 60px));transform:rotate(7deg);z-index:2}
+.grupo{position:relative;padding-top:56px;scroll-margin-top:0}
+.grupo>h3{width:170px;margin:0 0 16px -4px}
+.grupo>h3 img{display:block;width:100%}
+.packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 44px;align-items:start}
+.pack h4{display:flex;align-items:baseline;gap:8px;margin:0;font:400 1.75rem/1.1 var(--rotulo)}
+.pack h4 i{flex:1;border-bottom:2px dotted #8d827e;transform:translateY(-4px)}
+.pack li{padding:2px 0}
+.pack ul{margin:8px 0 14px;line-height:1.42}
+.pack-pie{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px}
+.pack-pie small{color:var(--gris);font-size:.92rem}
+.pack .btn{padding:11px 20px 10px}
+.foto{position:relative;align-self:center;margin:0}
+.foto img{display:block;width:100%;height:auto}
+.foto figcaption{position:absolute;font-size:1.95rem;line-height:.95}
+.f-tamarindo{grid-column:1;grid-row:1/span 2;align-self:start;margin:10px 6px 0 -16px;transform:rotate(-1.5deg)}
+.f-pato{grid-column:2;grid-row:1/span 2;margin:-34px -8px 0 18px;padding-bottom:74px}
+.f-pato img{transform:rotate(1.8deg)}
+.f-pato figcaption{left:6%;bottom:0;transform:rotate(-3deg)}
+.nota{color:var(--gris);font-size:.92rem;margin-top:44px}
+
+/* Comanda: el papel del mozo, con su copia rosada debajo */
+.comanda-col{position:sticky;top:26px;padding-top:120px}
+.comanda{position:relative;background:#fff url(../img/papel.webp);padding:30px 20px 20px;transform:rotate(.7deg);box-shadow:1px 3px 9px #3a1d1540;scroll-margin-top:16px;
+  -webkit-mask:radial-gradient(circle at 9px 6px,#0000 3px,#000 3.6px) 0 0/18px 100%;mask:radial-gradient(circle at 9px 6px,#0000 3px,#000 3.6px) 0 0/18px 100%}
+.comanda-col::before{content:"";position:absolute;inset:126px -7px -9px 5px;background:var(--rosado) url(../img/papel.webp);background-blend-mode:multiply;transform:rotate(-1.1deg);box-shadow:1px 3px 7px #3a1d1533}
+.comanda:focus{outline:none}
+.com-cab{display:flex;justify-content:space-between;align-items:baseline;color:var(--rojo);border-bottom:2px solid var(--rojo);padding-bottom:4px}
+.com-cab h2{font:400 1.7rem/1 var(--rotulo)}
+.com-cab span,.lbl,.com-th{font-size:.86rem;font-weight:600;color:var(--rojo)}
+.com-fila{display:flex;align-items:baseline;gap:12px;min-height:40px;border-bottom:1px solid var(--raya)}
+.com-fila .mano{line-height:38px}
+.com-th{display:grid;grid-template-columns:128px 1fr auto;padding:8px 0 4px;border-bottom:1px solid var(--rojo)}
+.com-items li{display:grid;grid-template-columns:128px 1fr auto;align-items:center;min-height:50px;border-bottom:1px solid var(--raya)}
+.com-items .mano{transform:rotate(var(--r,0deg)) translateY(2px);transform-origin:0 50%}
+.com-items .nuevo{animation:escribe .42s ease-out}
+@keyframes escribe{from{clip-path:inset(-10px 100% -10px 0)}to{clip-path:inset(-10px 0 -10px 0)}}
+.vacio{min-height:50px;line-height:50px;border-bottom:1px solid var(--raya);opacity:.75}
+.vacio[hidden]{display:none}
+.step{display:inline-flex;align-items:center}
+.step button{width:44px;height:44px;font-size:1.35rem;line-height:1;color:var(--gris)}
+.step button:hover{color:var(--rojo);background:#b014200f}
+.step b{min-width:26px;text-align:center}
+.pack .step{border:1.5px solid var(--raya);border-radius:3px 6px 2px 5px/6px 3px 5px 2px}
+.com-total{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0 6px}
+.com-total strong{font-size:2.6rem;font-weight:400;border-bottom:3px double var(--lapicero);padding:0 4px}
+.com-total strong:empty{border:0}
+.mode{border:0;margin:12px 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:0 20px}
+.mode legend{padding:0}
+.mode label{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}
+.mode input{position:absolute;opacity:0;width:22px;height:22px}
+.mode i{position:relative;width:22px;height:22px;border:1.5px solid var(--rojo)}
+.mode i svg{position:absolute;left:1px;top:-9px;width:28px;height:30px;fill:none;stroke:var(--lapicero);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+.mode input:checked+i svg{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .22s ease-out}
+.mode input:focus-visible+i{outline:3px solid var(--lapicero);outline-offset:3px}
+.campo{display:block;margin-top:8px}
+.campo :focus-visible{outline-width:2px;outline-offset:1px}
+.campo .lbl{display:block;margin-bottom:4px}
+.campo input,.campo textarea{display:block;width:100%;border:0;border-bottom:1px solid var(--gris);border-radius:0;background:none;padding:4px 2px;font:400 1.85rem/1.25 var(--mano);color:var(--lapicero);-webkit-text-stroke:.5px var(--lapicero);resize:vertical}
+.comanda .btn{display:block;margin-top:18px}
+.fino{font-size:.88rem;color:var(--gris);margin-top:10px;line-height:1.4}
+
+/* Pato sobre mantel rojo */
+.historia{position:relative;background:var(--rojo) url(../img/tinta.webp);color:#fff;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}
+.hist-foto{display:block;width:100%;height:100%;min-height:440px;object-fit:cover;clip-path:polygon(0 0,97.4% 0,99.8% 24%,97.8% 49%,99% 73%,96.6% 100%,0 100%)}
+.hist-txt{padding:60px max(30px,calc((100vw - 1140px)/2)) 60px 50px}
+.hist-txt h2{width:min(66%,310px);margin-left:-6px}
+.hist-txt>p{margin:14px 0 22px;max-width:44ch}
+#premios li{padding:9px 0}
+#premios b{font-weight:800}
+#premios a{text-decoration-thickness:1px}
+
+/* Delivery, con el rosado y las palabras de su propia historia de Instagram */
+.delivery{background:var(--rosado) url(../img/papel.webp);background-blend-mode:multiply;padding:76px 0 84px}
+.del-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:center}
+.delivery h2{width:min(100%,500px);margin:0 0 14px -6px}
+.delivery p{max-width:46ch}
+.delivery ol{margin:14px 0 26px;padding-left:1.3em}
+.delivery li{padding:3px 0 3px 4px}
+.delivery li::marker{font-family:var(--rotulo);font-size:1.25em}
+.del-foto{width:min(100%,430px);height:auto;justify-self:end;transform:rotate(2.4deg);box-shadow:2px 6px 12px #5b1c1652}
+
+.ubica{position:relative;padding:76px 0 84px}
+.p-alitas{width:270px;height:auto;top:-158px;left:calc(50% - 170px);transform:rotate(-6deg)}
+.ubi-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:60px;align-items:start}
+.ubica h2{width:250px;margin:0 0 6px -5px}
+.dir{font-size:1.2rem;font-weight:600}
+.horas{margin:16px 0}
+.horas li{display:flex;align-items:baseline;gap:8px;padding:5px 0}
+.horas i{flex:1;border-bottom:2px dotted #8d827e;transform:translateY(-4px)}
+.ubica p+p{margin-top:6px}
+#phones a,#tel{white-space:nowrap}
+.redes a{margin-right:14px}
+.mapa iframe{display:block;width:100%;height:340px;border:0;background:#e7e2de}
+.mapa a{display:inline-block;padding:10px 0;font-weight:600}
+.pie{background:var(--tinta);color:#f1e9e6;padding:30px;font-size:.92rem}
+.pie p{max-width:1140px;margin:0 auto}
+.creditos{padding-top:10px;opacity:.85}
+body:has(#barra:not([hidden])) .pie{padding-bottom:100px}
+.barra{position:fixed;left:14px;right:14px;bottom:14px;z-index:5;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 18px;background:var(--rojo);color:#fff;text-decoration:none;border-radius:4px 7px 3px 6px;box-shadow:0 0 0 2px #fff,0 8px 20px #0007}
+.barra[hidden]{display:none}
+.barra b{font:400 1.6rem/1 var(--rotulo)}
+.barra u{margin-left:auto;font-weight:600}
+
+@media (min-width:1001px){.barra{display:none}}
+@media (max-width:1000px){
+  .carta-grid{grid-template-columns:minmax(0,1fr);gap:56px}
+  .comanda-col{position:relative;top:0;padding:0;max-width:420px;width:100%;margin:0 auto}
+  .comanda-col::before{inset:6px -6px -9px 5px}
+  .foto-mesa{left:52%}
+  .portada h1{width:min(100%,calc(52vw - 34px))}
+  .portada-txt>p{max-width:calc(52vw - 50px)}
+  .p-chaufa{width:250px;top:-146px;left:auto;right:30px}
+  .portada{padding-bottom:84px}
+  .p-alitas{width:210px;top:-92px;left:auto;right:18px}
+  .ubica{padding-top:104px}
+}
+@media (max-width:720px){
+  .wrap{padding:0 20px}
+  .aviso{padding:9px 20px}
+  .portada{min-height:0;padding:0 20px 120px}
+  .nav{order:-1;padding:14px 0 12px;gap:0 18px}
+  .nav a{padding:10px 0;font-size:.98rem}
+  .foto-mesa{position:relative;inset:auto;margin:0 -20px;height:66vw;clip-path:polygon(0 1.4%,31% 0,66% 1.8%,100% .3%,100% 95%,74% 97.4%,47% 95.6%,21% 99.6%,0 97.6%)}
+  .foto-mesa img{object-position:34% 50%}
+  .portada-txt>p{max-width:34ch}
+  .portada h1{width:88%}
+  .cuantos{padding:10px 12px 10px 14px;gap:2px}.cuantos span{margin-right:4px}.cuantos button{width:48px}
+  .p-chaufa{width:190px;top:-98px;right:-50px}
+  .carta{padding:64px 0 60px}
+  .lista>h2{width:78%}
+ .packs{grid-template-columns:minmax(0,1fr);gap:32px}
+  .pack{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px}
+  .pack h4{grid-column:1/-1}.pack ul{margin:6px 0 0}
+  .pack-pie{flex-direction:column;align-items:flex-end;justify-content:space-between;min-height:0;padding-top:6px}
+  .pack-pie small{max-width:12ch;text-align:right;line-height:1.3}
+  .grupo{padding-top:44px}
+  .f-tamarindo{grid-area:auto;margin:0 -34px 0 50px}
+  .f-pato{grid-area:auto;margin:0 78px 0 -32px}
+  .f-pato figcaption{left:auto;right:-64px;bottom:14px;padding:4px 8px}
+  .p-alitas{width:180px;top:-92px;right:-34px}
+  .historia{grid-template-columns:minmax(0,1fr)}
+  .hist-foto{min-height:0;height:72vw;clip-path:polygon(0 0,100% 0,100% 96%,72% 98.6%,41% 95.8%,17% 99.4%,0 97%)}
+  .hist-txt{padding:26px 20px 56px}
+  .delivery{padding:56px 0 84px}.ubica{padding:72px 0 60px}
+  .del-grid,.ubi-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .del-foto{width:86%;justify-self:end;margin-right:-34px}
+}
+@media (max-width:380px){.nav{gap:0 13px}.nav a{font-size:.94rem}.cuantos span{font-size:.98rem}.cuantos button{width:44px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}

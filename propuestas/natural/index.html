@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chifa Kam Men | Comida cantonesa en Miraflores desde 1983</title>
+<meta name="description" content="Paquetes familiares de Chifa Kam Men para 3, 4 y 5 personas. Arma tu pedido y envíalo por WhatsApp. Av. República de Panamá 6271, Miraflores.">
+<meta name="theme-color" content="#b01420">
+<meta property="og:title" content="Chifa Kam Men | Comida cantonesa en Miraflores desde 1983">
+<meta property="og:description" content="Paquetes familiares para 3, 4 y 5 personas. Arma tu pedido y envíalo por WhatsApp.">
+<meta property="og:type" content="restaurant">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Londrina+Solid&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Chifa Kam Men","servesCuisine":["Chifa","Cantonesa"],
+"address":{"@type":"PostalAddress","streetAddress":"Av. República de Panamá 6271","addressLocality":"Miraflores","addressRegion":"Lima","addressCountry":"PE"},
+"telephone":"+51 974 635 013","url":"https://chifa-kam-men.alvarocornejo2010.workers.dev/","hasMenu":"https://chifa-kam-men.alvarocornejo2010.workers.dev/#paquetes","priceRange":"S/ 150 – S/ 460",
+"award":["Premios Summum 2024: puesto 12 en chifa y cocina china","Premios Summum 2022: puesto 10 en chifa y cocina china"],
+"sameAs":["https://www.instagram.com/chifakammen/","https://www.facebook.com/p/CHIFA-KAM-MEN-100057376452529/","https://www.tripadvisor.com/Restaurant_Review-g294316-d1069305-Reviews-Chifa_Kam_Men-Lima_Lima_Region.html"],"foundingDate":"1983"}
+</script>
+</head>
+<body>
+<a class="skip" href="#paquetes">Ir a los paquetes</a>
+<div class="aviso" id="aviso" hidden><p><span id="aviso-txt"></span> <a id="aviso-btn" href="#" target="_blank" rel="noopener"></a></p></div>
+
+<header class="portada">
+  <figure class="foto-mesa"><img src="img/mesa.webp" width="1024" height="591" alt="Mesa de chifa llena de platos, con varias manos sirviéndose con palitos" fetchpriority="high"></figure>
+  <nav class="nav" aria-label="Principal">
+    <b>Chifa Kam Men</b>
+    <a href="#paquetes">Paquetes</a>
+    <a href="#delivery">Delivery</a>
+    <a href="#ubicanos">Ubícanos</a>
+    <a id="wa-top" href="#" target="_blank" rel="noopener">WhatsApp</a>
+  </nav>
+  <div class="portada-txt">
+    <h1><img src="img/rotulo-portada.svg" alt="No te quedes con las ganas"></h1>
+    <p>Comida cantonesa en Miraflores desde 1983. Arma tu pedido aquí y nos llega por WhatsApp.</p>
+    <div class="cuantos" role="group" aria-labelledby="cuantos-t">
+      <span id="cuantos-t">¿Cuántos son hoy?</span>
+      <button data-people="3" aria-pressed="false" aria-label="3 personas">3</button>
+      <button data-people="4" aria-pressed="false" aria-label="4 personas">4</button>
+      <button data-people="5" aria-pressed="false" aria-label="5 personas">5</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="paquetes" class="carta">
+    <img class="plato p-chaufa" src="img/chaufa.webp" width="832" height="670" alt="" loading="lazy">
+    <div class="wrap carta-grid">
+      <div class="lista">
+        <h2><img src="img/rotulo-paquetes.svg" alt="Paquetes familiares"></h2>
+        <p class="intro">Diez paquetes con el precio de la carta. Todos traen un chaufa con pollo por persona. ¿Buscas otro plato? <a id="wa-carta" href="#" target="_blank" rel="noopener">Pregunta qué hay hoy</a>.</p>
+        <div id="grupos"></div>
+        <p class="nota">Las fotos son referenciales.</p>
+      </div>
+
+      <aside class="comanda-col" aria-labelledby="com-t">
+        <div class="comanda" id="comanda" tabindex="-1">
+          <div class="com-cab"><h2 id="com-t">Comanda</h2><span>Chifa Kam Men</span></div>
+          <div class="com-fila"><span class="lbl">Personas</span> <b class="mano" id="c-personas"></b></div>
+          <div class="com-th" aria-hidden="true"><span>Cant.</span><span>Pedido</span><span>S/</span></div>
+          <ul id="cart-items" class="com-items"></ul>
+          <p id="cart-empty" class="mano vacio">todavía nada…</p>
+          <p class="com-total"><span class="lbl">Total S/</span><strong class="mano" id="cart-total"></strong></p>
+          <fieldset class="mode">
+            <legend class="lbl">¿Cómo lo quieres?</legend>
+            <label><input type="radio" name="mode" value="delivery" checked><i></i> Delivery</label>
+            <label><input type="radio" name="mode" value="para recoger"><i></i> Para recoger</label>
+          </fieldset>
+          <label class="campo"><span class="lbl">Nombre</span><input id="c-name" autocomplete="name"></label>
+          <label class="campo"><span class="lbl">Dirección o comentarios</span><textarea id="c-note" rows="2"></textarea></label>
+          <a class="btn" id="send" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+          <p class="fino">El restaurante te confirma disponibilidad y costo de envío.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="historia" aria-labelledby="hist-t">
+    <img class="hist-foto" src="img/pato-mantel.webp" width="1024" height="683" alt="Pato asado entero en una fuente de loza azul, sobre un mantel rojo" loading="lazy">
+    <div class="hist-txt">
+      <h2 id="hist-t"><img src="img/rotulo-desde.svg" alt="Desde 1983" loading="lazy"></h2>
+      <p>Cocina cantonesa: wantán frito, chaufas, tallarines, pato pekinés y platos para poner al centro y compartir, en la Av. República de Panamá.</p>
+      <ul id="premios" aria-label="Reconocimientos"></ul>
+    </div>
+  </section>
+
+  <section id="delivery" class="delivery">
+    <div class="wrap del-grid">
+      <div>
+        <h2><img src="img/rotulo-delivery.svg" alt="En bicicleta, y no a todos lados" loading="lazy"></h2>
+        <p>Trabajamos en su mayoría en bicicletas y no llegamos a todos lados. Pero te damos una sugerencia:</p>
+        <ol>
+          <li>Haz tu pedido para recoger.</li>
+          <li>Págalo con una transferencia.</li>
+          <li>Pide el delivery que más te agrade, “solo para recoger”.</li>
+        </ol>
+        <a class="btn btn-tinta" id="wa-zona" href="#" target="_blank" rel="noopener">Consultar zona de reparto</a>
+      </div>
+      <img class="del-foto" src="img/tallarin-rosa.webp" width="1024" height="1024" alt="Plato de tallarín saltado con verduras sobre una mesa rosada" loading="lazy">
+    </div>
+  </section>
+
+  <section id="ubicanos" class="ubica">
+    <img class="plato p-alitas" src="img/alitas.webp" width="951" height="739" alt="" loading="lazy">
+    <div class="wrap ubi-grid">
+      <div>
+        <h2><img src="img/rotulo-ubicanos.svg" alt="Ubícanos" loading="lazy"></h2>
+        <p class="dir" id="addr"></p>
+        <ul class="horas" id="hours"></ul>
+        <p>WhatsApp <a id="tel" href="#"></a></p>
+        <p id="phones"></p>
+        <p class="redes"><a id="ig" href="#" target="_blank" rel="noopener">Instagram</a> <a id="fb" href="#" target="_blank" rel="noopener">Facebook</a> <a id="ta" href="#" target="_blank" rel="noopener">Tripadvisor</a></p>
+      </div>
+      <div class="mapa"><iframe id="map" title="Mapa de Chifa Kam Men" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><a id="maps" href="#" target="_blank" rel="noopener">Abrir en Google Maps</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <p>Chifa Kam Men, Av. República de Panamá 6271, Miraflores. <span id="reclamos"></span></p>
+  <p class="creditos">Fotos referenciales, recortadas y retocadas, con licencia <a href="https://creativecommons.org/licenses/by/2.0/deed.es" target="_blank" rel="noopener">CC BY 2.0</a>: <span id="creditos"></span>.</p>
+</footer>
+
+<a class="barra" id="barra" href="#comanda" hidden><span id="bar-count"></span><b id="bar-total"></b><u>Ver comanda</u></a>
+
+<script src="../../public/js/config.js"></script>
+<script src="../../public/js/menu-data.js"></script>
+<script src="js/creditos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
